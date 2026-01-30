@@ -1,0 +1,18 @@
+# Voice mapping: avatar voice ID → HeyGen voice ID
+# Get HeyGen voice IDs with: cargo run --example list_voices -p ralph-heygen
+voice_mapping:
+  myla_voice_id: "heygen_elevenlabs_voice_123"
+  another_avatar_voice: "heygen_elevenlabs_voice_456"
+
+# Default video settings
+defaults:
+  orientation: "vertical"  # Options: vertical, horizontal, square
+  fit: "contain"           # Options: contain, cover, crop
+
+# Output organization
+output:
+  base_dir: ".video-gen/output"
+  naming: "{run_id}/{idea_id}"
+
+# Generation tracking
+state_file: ".video-gen/state.jsonl"

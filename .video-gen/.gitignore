@@ -1,0 +1,6 @@
+# Generated videos and state
+output/
+state.jsonl
+
+# User config (contains voice mappings)
+config.yml

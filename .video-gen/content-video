@@ -1,0 +1,19 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
+
+# Detect binary
+if [[ -x "$REPO_ROOT/target/release/content-video" ]]; then
+  BIN="$REPO_ROOT/target/release/content-video"
+elif [[ -x "$REPO_ROOT/target/debug/content-video" ]]; then
+  BIN="$REPO_ROOT/target/debug/content-video"
+else
+  echo "Error: content-video binary not found"
+  echo "Build it with: cargo build --release -p content-video"
+  exit 1
+fi
+
+exec "$BIN" "$@"
