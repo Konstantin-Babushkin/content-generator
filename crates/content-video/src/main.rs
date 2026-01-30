@@ -1,13 +1,8 @@
-pub mod config;
-pub mod generator;
-pub mod state;
-pub mod types;
-
 use clap::{Parser, Subcommand};
-use config::Config;
-use generator::ContentVideoGenerator;
-use state::StateStore;
-use types::IdeasFile;
+use content_video::config::Config;
+use content_video::generator::ContentVideoGenerator;
+use content_video::state::StateStore;
+use content_video::types::IdeasFile;
 
 #[derive(Parser)]
 #[command(name = "content-video")]
@@ -128,7 +123,7 @@ fn cmd_list(archive: Option<String>) -> anyhow::Result<()> {
 
 fn cmd_status(config_path: &str) -> anyhow::Result<()> {
     let config = Config::from_yaml(config_path)?;
-    let state = StateStore::new(config.state_file.clone())?;
+    let _state = StateStore::new(config.state_file.clone())?;
 
     println!("=== Generation Status ===");
     println!("State file: {}", config.state_file);
