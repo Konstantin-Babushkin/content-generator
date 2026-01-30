@@ -1,5 +1,7 @@
 use clap::{Parser, Subcommand};
 
+mod types;
+
 #[derive(Parser)]
 #[command(name = "content-video")]
 #[command(about = "Generate videos from ideation output", long_about = None)]
