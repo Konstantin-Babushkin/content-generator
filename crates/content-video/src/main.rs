@@ -1,7 +1,7 @@
-mod config;
-mod generator;
-mod state;
-mod types;
+pub mod config;
+pub mod generator;
+pub mod state;
+pub mod types;
 
 use clap::{Parser, Subcommand};
 use config::Config;
