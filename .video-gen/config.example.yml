@@ -6,8 +6,8 @@ voice_mapping:
 
 # Default video settings
 defaults:
-  orientation: "vertical"  # Options: vertical, horizontal, square
-  fit: "contain"           # Options: contain, cover, crop
+  orientation: "portrait"  # Options: portrait, landscape
+  fit: "contain"           # Options: contain, cover
 
 # Output organization
 output:

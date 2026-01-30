@@ -39,7 +39,7 @@ nano .ideation/input/prompt.md
 |---------|-------------|
 | `setup [avatar] [template]` | Copy avatar + prompt to input/ (default: myla late-night-techno) |
 | `run [prompt]` | Generate ideas (auto-archives on success) |
-| `run-with-images <dir> [prompt]` | Generate ideas with images directory (each idea linked to specific images) |
+| `run-with-images [--skip-analysis] <dir> [prompt]` | Generate ideas with images directory (each idea linked to specific images). Use `--skip-analysis` to reuse existing image analysis. |
 | `continue [N]` | Generate N MORE ideas (default: 3) on top of existing ones |
 | `show` | Display passing ideas (≥8.0) |
 | `stats` | Show round count, passing/failing breakdown |

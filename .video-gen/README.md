@@ -5,9 +5,10 @@ Generate videos from content ideation output using HeyGen API.
 ## Prerequisites
 
 1. **HeyGen API Access**
+add to `.env`
    ```bash
-   export HEYGEN_API_KEY="your_key"
-   export HEYGEN_IMPORTED_ELEVENLABS_KEY_ID="your_elevenlabs_key_id"
+   HEYGEN_API_KEY="your_key"
+   HEYGEN_IMPORTED_ELEVENLABS_KEY_ID="your_elevenlabs_key_id"
    ```
 
 2. **Build the binary**

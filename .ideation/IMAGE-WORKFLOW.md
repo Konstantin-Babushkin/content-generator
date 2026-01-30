@@ -14,11 +14,14 @@ Generate VIDEO SCRIPTS where images are used to create the video content.
 mkdir -p ./my-images
 # Add your images (jpg, png, gif, webp)
 
-# 3. Generate image-based ideas
+# 3. Generate image-based ideas (analyzes images first)
 ./.ideation/ideate run-with-images ./my-images "Create late-night DJ content"
 
 # 4. View results
 ./.ideation/ideate show
+
+# 5. Generate more ideas with same images (skip re-analysis)
+./.ideation/ideate run-with-images --skip-analysis ./my-images "Different angle on DJ content"
 ```
 
 ## How It Works
@@ -262,6 +265,41 @@ NOT: "Here's a photo of my mixer showing the levels..."
 # Show the reality
 ./.ideation/ideate run-with-images ./bts-photos "What nobody tells you about touring"
 ```
+
+## Skipping Image Analysis
+
+If you've already analyzed your images and want to generate new ideas with a different prompt or angle, use `--skip-analysis`:
+
+```bash
+# First run - analyzes images
+./.ideation/ideate run-with-images ./my-images "Late-night DJ content"
+
+# Second run - skip analysis, different angle
+./.ideation/ideate run-with-images --skip-analysis ./my-images "Behind-the-scenes DJ stories"
+
+# Third run - skip analysis, another theme
+./.ideation/ideate run-with-images --skip-analysis ./my-images "Technical DJ tips"
+```
+
+### When to Use --skip-analysis
+
+✅ **Use when:**
+- Same images, different prompt/theme
+- You've manually edited `.ideation/output/image-analysis.yaml`
+- You want faster iterations (skip the analysis phase)
+- Images haven't changed since last run
+
+❌ **Don't use when:**
+- First run with new images
+- Images have changed
+- No `.ideation/output/image-analysis.yaml` exists
+
+### Benefits
+
+- **Faster iterations**: Skip the image analysis phase
+- **Manual control**: Edit `image-analysis.yaml` to refine themes
+- **Multiple angles**: Generate different ideas from same visuals
+- **Cost savings**: Fewer image reads from API
 
 ## Continue With More Ideas
 

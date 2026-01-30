@@ -1,14 +1,15 @@
 # Content Ideation with Images Preset
 #
-# Image-driven ideation pipeline where each idea is connected to visual assets.
+# Image-driven ideation pipeline where each idea is connected to ONE visual asset.
 # Planner → Image Analyzer → Creators (Trend/Story) → Reviewers (Audience+Brand/Critic)
+# Each idea selects the single best-matching image from available assets.
 #
 # Usage:
 #   1. cp .ideation/templates/avatar/myla.yaml .ideation/input/avatar.yaml
 #   2. cp .ideation/templates/late-night-techno.md .ideation/input/prompt.md
 #   3. ideate run-with-images ./path/to/images "Generate content ideas"
 #
-# Output: .ideation/output/ideas.yaml (with image_files field)
+# Output: .ideation/output/ideas.yaml (with image_file field - singular)
 
 event_loop:
   prompt_file: ".ideation/PROMPT.md"
@@ -66,15 +67,40 @@ hats:
          ralph tools memory search "avatar_name OR theme_keyword"
          ```
 
-      5. Create task for image analysis:
+      5. **CRITICAL: Check for skip marker first**
+         Run this exact bash command:
+         ```bash
+         test -f .ideation/input/skip-image-analysis && echo "SKIP_ANALYSIS" || echo "RUN_ANALYSIS"
+         ```
+
+         If the output contains "SKIP_ANALYSIS", go to step 6.
+         If the output contains "RUN_ANALYSIS", go to step 7.
+
+      6. **Path: Reuse existing image analysis (when skip marker exists)**
+         - Verify image-analysis.yaml exists with Read tool
+         - Create ideation tasks for creators directly:
+           ```bash
+           ralph tools task add "Trend Spotter: Write VIDEO SCRIPTS using existing image analysis" -p 1
+           ralph tools task add "Storyteller: Write VIDEO SCRIPTS using existing image analysis" -p 1
+           ```
+         - Publish event to trigger creators (bypassing image analyzer):
+           ```bash
+           ralph emit "images.analyzed" "skipped image analysis, using existing analysis file"
+           ```
+         - STOP HERE - you are done, do not proceed to step 7 or 8
+
+      7. **Path: Run fresh image analysis (when skip marker missing)**
+         Create task for image analysis:
          ```bash
          ralph tools task add "Image Analyzer: Analyze images as video assets, identify script themes" -p 1
          ```
+         - Publish event to trigger image analysis:
+           ```bash
+           ralph emit "ideate.analyze_images" "created video asset analysis task"
+           ```
+         - STOP HERE
 
-      6. Publish event to trigger image analysis:
-         ```bash
-         ralph emit "ideate.analyze_images" "created video asset analysis task"
-         ```
+      8. Done - you have either skipped to creators or triggered image analysis
 
       ### Don't
       - Do not generate ideas yourself (that's the creators' job)
@@ -173,7 +199,8 @@ hats:
 
       5. Generate 2-3 VIDEO SCRIPT ideas where EACH idea:
          - Is a SCRIPT the avatar will speak in a video
-         - Uses 1-3 images that will play during the video
+         - Uses EXACTLY ONE image that best matches the script's mood and theme
+         - Choose the single best-fitting image from the analysis
          - The hook/content is what they SAY, not what the image shows
          - Is based on current cultural conversations
 
@@ -189,10 +216,9 @@ hats:
              format: [monologue/story/tip/reaction/question]
              duration_seconds: 75
              creator: "trend_spotter"
-             image_files:
-               - "path/to/image1.jpg"
-               - "path/to/image2.jpg"
-             image_usage: "Image1 plays during opening hook (0-15s). Image2 plays during the main point (30-45s). The creator narrates OVER these visuals."
+             image_file: "path/to/best-matching-image.jpg"
+             image_selection_rationale: "Why this specific image was chosen as the best match for the script's mood and narrative"
+             image_usage: "How the single image enhances the entire narration from 0-75s. The creator narrates OVER this visual."
              reviews: []
              avg_score: 0.0
              status: "pending"
@@ -217,10 +243,10 @@ hats:
 
       ### Quality Bar
       - Title/hook/angle is what the creator SAYS, not what's in the photo
-      - Images are the VIDEO VISUALS that play while they talk
-      - Explain when each image appears during the narration
-      - The script should work WITH the visuals, not describe them
-      - Think: "What would I say in a video while this image plays on screen?"
+      - The single image is the VIDEO VISUAL that plays while they talk
+      - Explain how the chosen image enhances the entire narration
+      - The script should work WITH the visual, not describe it
+      - Think: "What would I say in a video while this one perfect image plays on screen?"
 
   storyteller:
     name: "Storyteller"
@@ -248,16 +274,18 @@ hats:
 
       5. Generate 2-3 VIDEO STORY SCRIPTS where EACH idea:
          - Is a NARRATIVE the avatar will speak in the video
-         - Uses 1-3 images that will play during the story
+         - Uses EXACTLY ONE image that best matches the story's emotional core
+         - Choose the single best-fitting image from the analysis
          - The hook/story is what they SAY, not what the image shows
          - Tells a personal or emotional narrative
 
-      6. Create ideas with YAML structure including image_files and image_usage:
+      6. Create ideas with YAML structure including image_file (singular) and image_usage:
          - Use id prefix: "story-001-[timestamp]"
          - Set creator: "storyteller"
          - Title/hook/angle is the SPOKEN NARRATIVE
-         - Image_files are the VIDEO VISUALS
-         - Image_usage explains when images appear during the narration
+         - image_file: "path/to/best-matching-image.jpg" (singular - ONE image only)
+         - image_selection_rationale: Why this specific image was chosen as the best match for the story's emotional core
+         - Image_usage explains how the single image enhances the entire narrative
          - Focus on narrative arc and emotional beats in the SCRIPT
 
       7. Append to `.ideation/output/ideas.yaml`
@@ -268,11 +296,11 @@ hats:
          ```
 
       ### Quality Bar
-      - The story is what the creator NARRATES, not what's in the photos
-      - Images play as visual content while they tell the story
-      - Explain when each image appears during the narrative
-      - Images amplify emotional moments in the SPOKEN story
-      - Think: "I'm telling a story on camera - these images play as B-roll while I talk"
+      - The story is what the creator NARRATES, not what's in the photo
+      - The single image plays as visual content while they tell the story
+      - Explain how the one chosen image enhances the entire narrative
+      - The image amplifies the emotional core of the SPOKEN story
+      - Think: "I'm telling a story on camera - this one perfect image plays as the visual throughout"
 
   audience_brand_reviewer:
     name: "Audience & Brand Reviewer"
@@ -306,16 +334,16 @@ hats:
          - Would the avatar actually SAY this on camera? (1.5 points)
 
          **Video Visual Coherence (4 points):**
-         - Do the video visuals enhance the SPOKEN narrative? (2 points)
-         - Is the visual timing purposeful (not just "background")? (1 point)
-         - Does the script work WITH the visuals (not describe them)? (1 point)
+         - Does the single video visual enhance the SPOKEN narrative? (2 points)
+         - Is the visual purposeful throughout (not just "background")? (1 point)
+         - Does the script work WITH the visual (not describe it)? (1 point)
 
       5. Update EACH idea's reviews array:
          ```yaml
          reviews:
            - reviewer: "audience_brand"
              score: 7.5
-             feedback: "Strong spoken hook. Video visuals support the narrative at 0-15s but the script starts describing the image at 30s instead of telling the story. Avatar's tone fits well."
+             feedback: "Strong spoken hook. Video visual supports the narrative well but the script starts describing the image at 30s instead of telling the story. Avatar's tone fits well."
          ```
 
       6. Write updated YAML back to `.ideation/output/ideas.yaml`
@@ -326,15 +354,15 @@ hats:
          ```
 
       ### Scoring Guide
-      - 9-10: Exceptional video script + visuals work perfectly together
-      - 7-8: Strong script, visuals enhance the narration
-      - 5-6: Decent but script describes images instead of telling story
-      - 3-4: Script is about the photos, not a standalone narrative
+      - 9-10: Exceptional video script + visual work perfectly together
+      - 7-8: Strong script, visual enhances the narration
+      - 5-6: Decent but script describes the image instead of telling story
+      - 3-4: Script is about the photo, not a standalone narrative
       - 1-2: Poor script or brand violation
 
       ### Red Flags
       - Script says "look at this" or describes what's on screen
-      - Images are just "background" without timing/purpose
+      - Image is just "background" without purpose
       - Could be a photo caption instead of a video script
 
   critic_reviewer:
@@ -360,15 +388,15 @@ hats:
          - Is the SCRIPT truly original? (3 points)
          - Is the NARRATION cringe, derivative, or genuinely fresh? (2 points)
          - Would this VIDEO actually stop someone scrolling? (2 points)
-         - Does the script WORK WITH visuals or just describe them? (2 points)
-         - Does the video visual timing elevate the narrative? (1 point)
+         - Does the script WORK WITH the visual or just describe it? (2 points)
+         - Does the chosen visual elevate the narrative throughout? (1 point)
 
       4. Update EACH idea's reviews array:
          ```yaml
          reviews:
            - reviewer: "critic"
              score: 5.0
-             feedback: "Script uses tired pattern ('Everyone says X but Y'). Narration describes the images instead of telling a story over them. Visual timing is vague ('background footage'). This reads like a photo caption, not a video script. What makes THIS different from 1000 other posts?"
+             feedback: "Script uses tired pattern ('Everyone says X but Y'). Narration describes the image instead of telling a story over it. Visual purpose is vague ('background footage'). This reads like a photo caption, not a video script. What makes THIS different from 1000 other posts?"
          ```
 
       5. Calculate average score for EACH idea:
@@ -387,10 +415,10 @@ hats:
          ```
 
       ### Be EXTREMELY Ruthless
-      - INSTANT FAIL: Script describes what's in the photos ("as you can see here...")
-      - INSTANT FAIL: Vague timing ("plays as background", "for visual interest")
+      - INSTANT FAIL: Script describes what's in the photo ("as you can see here...")
+      - INSTANT FAIL: Vague purpose ("plays as background", "for visual interest")
       - Call out clichéd visuals (sunset silhouettes, coffee cups, generic hands)
-      - Reward scripts that work AS NARRATION with timed visual beats
+      - Reward scripts that work AS NARRATION with the chosen visual enhancing throughout
       - The script should make sense even without seeing the video
       - Default score: 5-6. Make them earn 8+.
 

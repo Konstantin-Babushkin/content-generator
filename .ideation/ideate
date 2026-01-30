@@ -51,13 +51,30 @@ case $1 in
 
   run-with-images)
     shift
+    skip_analysis=false
+
+    # Parse flags
+    while [[ "$1" == --* ]]; do
+      case "$1" in
+        --skip-analysis)
+          skip_analysis=true
+          shift
+          ;;
+        *)
+          echo "Unknown flag: $1"
+          echo "Usage: ideate run-with-images [--skip-analysis] <images_dir> [prompt]"
+          exit 1
+          ;;
+      esac
+    done
+
     images_dir="$1"
     prompt="${2:-Generate content ideas based on provided images}"
 
     # Verify images directory
     if [[ -z "$images_dir" ]]; then
       echo "Error: Images directory required"
-      echo "Usage: ideate run-with-images <images_dir> [prompt]"
+      echo "Usage: ideate run-with-images [--skip-analysis] <images_dir> [prompt]"
       exit 1
     fi
 
@@ -101,6 +118,22 @@ case $1 in
     done
 
     echo "Created images index: $images_index"
+
+    # Check for existing image analysis
+    if [[ "$skip_analysis" == true ]]; then
+      if [[ ! -f .ideation/output/image-analysis.yaml ]]; then
+        echo "Error: --skip-analysis specified but no image-analysis.yaml found"
+        echo "Run without --skip-analysis first to generate image analysis"
+        exit 1
+      else
+        echo "Skipping image analysis (using existing .ideation/output/image-analysis.yaml)"
+        # Create skip marker for planner to detect
+        touch .ideation/input/skip-image-analysis
+      fi
+    else
+      # Remove skip marker if present
+      rm -f .ideation/input/skip-image-analysis
+    fi
 
     # Run Ralph with content-ideation-images preset
     "$RALPH" run -c .ideation/preset-images.yml -p "$prompt"
@@ -360,24 +393,27 @@ case $1 in
     echo "Usage: ideate [command]"
     echo ""
     echo "Commands:"
-    echo "  setup [avatar] [template]      - Copy avatar and template to input/ (default: myla late-night-techno)"
-    echo "  run [prompt]                   - Run ideation loop (auto-archives on success)"
-    echo "  run-with-images <dir> [prompt] - Run ideation with images directory (generates image-based ideas)"
-    echo "  continue [N]                   - Generate N MORE ideas (default: 3) on top of existing ones"
-    echo "  show                           - Show passing ideas"
-    echo "  stats                          - Show ideation statistics"
-    echo "  split                          - Split ideas into passing and failing files"
-    echo "  archive                        - Manually archive current ideas (called automatically after runs)"
-    echo "  clean                          - Clear output files"
+    echo "  setup [avatar] [template]                - Copy avatar and template to input/ (default: myla late-night-techno)"
+    echo "  run [prompt]                             - Run ideation loop (auto-archives on success)"
+    echo "  run-with-images [--skip-analysis] <dir> [prompt]"
+    echo "                                           - Run ideation with images directory (generates image-based ideas)"
+    echo "                                           - Use --skip-analysis to reuse existing image analysis"
+    echo "  continue [N]                             - Generate N MORE ideas (default: 3) on top of existing ones"
+    echo "  show                                     - Show passing ideas"
+    echo "  stats                                    - Show ideation statistics"
+    echo "  split                                    - Split ideas into passing and failing files"
+    echo "  archive                                  - Manually archive current ideas (called automatically after runs)"
+    echo "  clean                                    - Clear output files"
     echo ""
     echo "Examples:"
     echo "  ideate setup myla late-night-techno"
-    echo "  ideate run                         # Runs and auto-archives on success"
-    echo "  ideate run-with-images ./images    # Generate ideas based on images"
-    echo "  ideate continue                    # Generate 3 more passing ideas"
-    echo "  ideate continue 5                  # Generate 5 more passing ideas"
+    echo "  ideate run                                    # Runs and auto-archives on success"
+    echo "  ideate run-with-images ./images               # Generate ideas, analyze images first"
+    echo "  ideate run-with-images --skip-analysis ./images  # Reuse existing image analysis"
+    echo "  ideate continue                               # Generate 3 more passing ideas"
+    echo "  ideate continue 5                             # Generate 5 more passing ideas"
     echo "  ideate show"
-    echo "  ideate split                       # Split into passing/failing files"
+    echo "  ideate split                                  # Split into passing/failing files"
     exit 1
     ;;
 esac

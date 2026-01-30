@@ -6,6 +6,7 @@ PROMPT.md
 input/images-index.md
 input/prompt.md
 input/prompt-*.md
+input/skip-image-analysis
 
 # Keep templates and avatar files
 !input/avatar.yaml

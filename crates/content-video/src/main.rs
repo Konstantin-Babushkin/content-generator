@@ -67,20 +67,12 @@ async fn cmd_generate(archive: Option<String>, config_path: &str) -> anyhow::Res
 
     let ideas_file = IdeasFile::from_yaml(&ideas_file_path)?;
 
-    let avatar_yaml_path = ".ideation/input/avatar.yaml";
-    if !std::path::Path::new(avatar_yaml_path).exists() {
-        anyhow::bail!("Avatar file not found: {}", avatar_yaml_path);
-    }
-
-    let avatar_content = std::fs::read_to_string(avatar_yaml_path)?;
-    let avatar_yaml: serde_yaml::Value = serde_yaml::from_str(&avatar_content)?;
-    let avatar_voice_id = avatar_yaml["voice"]["voice_id"]
-        .as_str()
-        .ok_or_else(|| anyhow::anyhow!("voice.voice_id not found in avatar.yaml"))?;
+    // Use avatar name from ideas.yaml for voice mapping
+    let avatar_name = &ideas_file.avatar;
 
     let generator = ContentVideoGenerator::new(config.clone())?;
     let summary = generator
-        .generate_from_ideas_file(&ideas_file_path, avatar_voice_id)
+        .generate_from_ideas_file(&ideas_file_path, avatar_name)
         .await?;
 
     let output_dir = config.output_dir_for_run(&ideas_file.run_id);

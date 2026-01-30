@@ -25,7 +25,7 @@ impl HeygenConfig {
         })?;
 
         let default_video_orientation = env::var("HEYGEN_DEFAULT_VIDEO_ORIENTATION")
-            .unwrap_or_else(|_| "vertical".to_string());
+            .unwrap_or_else(|_| "portrait".to_string());
 
         let default_fit =
             env::var("HEYGEN_DEFAULT_FIT").unwrap_or_else(|_| "contain".to_string());

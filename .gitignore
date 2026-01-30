@@ -121,3 +121,5 @@ PROMPT.md
 # Don't ignore bin/ directory or scripts
 !bin/
 !bin/*
+
+.env
