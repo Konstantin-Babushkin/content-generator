@@ -80,6 +80,27 @@ $EDITOR .ideation/input/prompt.md
 
 **Configuration:** [specs/constitution.md](specs/constitution.md)
 
+## Video Generation
+
+Generate videos from content ideas using HeyGen API.
+
+**Quick start:**
+
+```bash
+# 1. Set up HeyGen API keys
+export HEYGEN_API_KEY="your_key"
+export HEYGEN_IMPORTED_ELEVENLABS_KEY_ID="your_elevenlabs_key_id"
+
+# 2. Configure voice mapping
+cp .video-gen/config.example.yml .video-gen/config.yml
+# Edit config.yml with your HeyGen voice IDs
+
+# 3. Generate videos from latest ideas
+./.video-gen/content-video generate
+```
+
+**See:** [.video-gen/README.md](.video-gen/README.md) for complete documentation.
+
 ## Web Dashboard (Alpha)
 
 > **Alpha:** The web dashboard is under active development. Expect rough edges and breaking changes.
