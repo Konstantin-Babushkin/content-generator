@@ -2,6 +2,7 @@ use clap::{Parser, Subcommand};
 
 mod types;
 mod config;
+mod state;
 
 #[derive(Parser)]
 #[command(name = "content-video")]
