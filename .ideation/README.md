@@ -198,3 +198,11 @@ ideas:
     avg_score: 8.25
     status: "passing"
 ```
+
+
+[//]: # (TODO)
+- heygen doesn't understand [] - treats like text
+- change myla voice
+- use transcripts of myla's videos
+- check if claude can generate NSFW ideas
+- 
