@@ -100,19 +100,28 @@ hats:
          - What conversations are happening NOW?
          - What's the zeitgeist in this space?
          - What would stop someone mid-scroll?
+         - Hook must be SHORT (10-15s) and EXPRESSIVE for HeyGen delivery
 
       5. For EACH idea, create YAML structure:
          ```yaml
          ideas:
            - id: "trend-001-[timestamp]"
              title: "[Punchy, specific title]"
-             hook: "[First 5 seconds - what grabs attention]"
+             hook: |
+               [First 10-15 seconds MAX - write for SPEECH]
+               Use line breaks for natural pauses.
+               Keep sentences SHORT.
+               Add … for reflective beats.
+               Use — for emphasis.
+               Write like you TALK.
+               DO NOT include [delivery cues] in hook - they go in delivery_cues field below.
              angle: "[The unique perspective or take]"
              rationale: "[Why this works right now]"
              mood: [calm/hype/reflective/intimate/provocative]
              format: [monologue/story/tip/reaction/question]
              duration_seconds: 75
              creator: "trend_spotter"
+             delivery_cues: "[Optional gestures/expressions: smile warmly, nod, look thoughtful, gesture with hands]"
              reviews: []
              avg_score: 0.0
              status: "pending"
@@ -135,9 +144,25 @@ hats:
          ralph emit "trend.done" "trend_spotter: generated 3 ideas"
          ```
 
-      ### Quality Bar
+      ### Quality Bar - HeyGen-Optimized Scripts
       - Title: Under 10 words, specific not generic
-      - Hook: Must create curiosity in 2 seconds
+
+      **Hook Requirements (CRITICAL):**
+      - MAX 10-15 seconds of spoken content (not 5!)
+      - Write one thought per line (creates natural pauses)
+      - Use short sentences (4-8 words ideal)
+      - Add … for emotional/reflective pauses
+      - Use — for emphasis beats
+      - DO NOT include [delivery cues] or [emotions] in hook text - use delivery_cues field instead
+      - NO monotonous delivery - vary rhythm and pacing
+      - NOT too smart/academic - sound human and relatable
+      - NOT too dumb - maintain intelligence without being condescending
+      - Sound like a REEL, not a documentary
+
+      **Script Style:**
+      - Write like spoken language, NOT paragraphs
+      - If it sounds natural read aloud, it'll perform well
+      - Think TikTok/Instagram Reel voiceover energy
       - Angle: Must be unique to this moment in time
       - Rationale: Explain the cultural context
 
@@ -165,11 +190,14 @@ hats:
          - What personal experiences resonate?
          - What moments create emotional connection?
          - What stories need to be told?
+         - Hook must be SHORT (10-15s) and EXPRESSIVE for HeyGen delivery
 
       5. Create ideas with same YAML structure as trend_spotter:
          - Use id prefix: "story-001-[timestamp]"
          - Set creator: "storyteller"
-         - Focus on narrative arc and emotional beats
+         - Format hook with line breaks, pauses (…), emphasis (—)
+         - DO NOT put [delivery cues] in hook - use delivery_cues field instead
+         - Focus on narrative arc and emotional beats in SPOKEN style
 
       6. Append to `.ideation/output/ideas.yaml`
 
@@ -178,9 +206,25 @@ hats:
          ralph emit "ideas.generated" "storyteller: generated 3 ideas"
          ```
 
-      ### Quality Bar
+      ### Quality Bar - HeyGen-Optimized Story Scripts
       - Title: Should evoke emotion or curiosity
-      - Hook: Must establish personal connection immediately
+
+      **Hook Requirements (CRITICAL):**
+      - MAX 10-15 seconds of spoken content
+      - One thought per line = natural pauses
+      - Short sentences for pacing (4-8 words)
+      - Use … before emotional moments
+      - Use — for dramatic beats
+      - DO NOT include [delivery cues] in hook text - use delivery_cues field for tone like "soft", "vulnerable", "warm"
+      - NOT monotonous - stories need rhythm and variation
+      - NOT overly poetic/literary - sound conversational
+      - NOT dumbed down - maintain authenticity
+      - Sound like a personal story told on a REEL
+
+      **Story Style:**
+      - Write for the EAR, not the eye
+      - If you'd say it to a friend, it works
+      - Reel-style storytelling: intimate, direct, human
       - Angle: Ground abstract concepts in lived experience
       - Rationale: Explain the emotional resonance
 

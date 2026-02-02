@@ -45,6 +45,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         video_title: video_title.to_string(),
         video_orientation: orientation,
         fit,
+        custom_motion_prompt: None,
     };
 
     // Generate video (download files)

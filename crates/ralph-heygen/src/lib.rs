@@ -23,6 +23,7 @@
 //!         video_title: "Test Video".to_string(),
 //!         video_orientation: Some("vertical".to_string()),
 //!         fit: Some("contain".to_string()),
+//!         custom_motion_prompt: None,
 //!     };
 //!
 //!     // Generate video (download files)

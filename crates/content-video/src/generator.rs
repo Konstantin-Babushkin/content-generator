@@ -6,7 +6,7 @@ use ralph_heygen::{VideoGenerationParams, VideoGenerator};
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::Path;
-use tracing::{error, info, warn};
+use tracing::{error, info};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VideoMetadata {
@@ -65,14 +65,7 @@ impl ContentVideoGenerator {
                 continue;
             }
 
-            let image_files = idea.image_files.as_ref().unwrap();
-            if image_files.is_empty() {
-                warn!("Idea {} has image_files but empty list", idea.id);
-                summary.skipped += 1;
-                continue;
-            }
-
-            let image_path = &image_files[0];
+            let image_path = idea.image_file.as_ref().unwrap();
 
             if !Path::new(image_path).exists() {
                 let error_msg = format!("Image not found: {}", image_path);
@@ -140,6 +133,7 @@ impl ContentVideoGenerator {
             video_title: idea.title.clone(),
             video_orientation: Some(self.config.defaults.orientation.clone()),
             fit: Some(self.config.defaults.fit.clone()),
+            custom_motion_prompt: idea.delivery_cues.clone(),
         };
 
         let result = self.heygen_generator.generate_video(params, true).await?;

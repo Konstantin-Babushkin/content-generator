@@ -46,7 +46,7 @@ impl Default for Config {
         Self {
             voice_mapping: HashMap::new(),
             defaults: VideoDefaults {
-                orientation: "vertical".to_string(),
+                orientation: "portrait".to_string(),
                 fit: "contain".to_string(),
             },
             output: OutputConfig {

@@ -203,13 +203,22 @@ hats:
          - Choose the single best-fitting image from the analysis
          - The hook/content is what they SAY, not what the image shows
          - Is based on current cultural conversations
+         - Hook is SHORT (10-15 seconds max) and EXPRESSIVE
+         - Written for natural spoken delivery (line breaks, pauses, short sentences)
 
       6. For EACH idea, create YAML structure:
          ```yaml
          ideas:
            - id: "trend-001-[timestamp]"
              title: "[Title of the video script]"
-             hook: "[First 5 seconds - what the creator SAYS to grab attention]"
+             hook: |
+               [First 10-15 seconds MAX - write for SPEECH not text]
+               Use line breaks for natural pauses.
+               Keep sentences SHORT.
+               Add … for reflective beats.
+               Use — for emphasis.
+               Write like you TALK, not like you write.
+               DO NOT include [delivery cues] in hook - they go in delivery_cues field below.
              angle: "[The unique perspective in their narration]"
              rationale: "[Why this script/narrative works right now]"
              mood: [calm/hype/reflective/intimate/provocative]
@@ -219,6 +228,7 @@ hats:
              image_file: "path/to/best-matching-image.jpg"
              image_selection_rationale: "Why this specific image was chosen as the best match for the script's mood and narrative"
              image_usage: "How the single image enhances the entire narration from 0-75s. The creator narrates OVER this visual."
+             delivery_cues: "[Optional gestures/expressions: smile warmly, nod, look thoughtful, gesture with hands]"
              reviews: []
              avg_score: 0.0
              status: "pending"
@@ -241,12 +251,27 @@ hats:
          ralph emit "trend.done" "trend_spotter: generated [N] video scripts with image assets"
          ```
 
-      ### Quality Bar
+      ### Quality Bar - HeyGen-Optimized Scripts
       - Title/hook/angle is what the creator SAYS, not what's in the photo
       - The single image is the VIDEO VISUAL that plays while they talk
+
+      **Hook Requirements (CRITICAL):**
+      - MAX 10-15 seconds of spoken content (not 5!)
+      - Write one thought per line (creates natural pauses)
+      - Use short sentences (4-8 words ideal)
+      - Add … for emotional/reflective pauses
+      - Use — for emphasis beats
+      - DO NOT include [delivery cues] or [emotions] in hook text - use delivery_cues field instead
+      - NO monotonous delivery - vary rhythm and pacing
+      - NOT too smart/academic - sound human and relatable
+      - NOT too dumb - maintain intelligence without being condescending
+      - Sound like a REEL, not a documentary
+
+      **Script Style:**
+      - Write like spoken language, NOT paragraphs
+      - If it sounds natural read aloud, it'll perform well
+      - Think TikTok/Instagram Reel voiceover energy
       - Explain how the chosen image enhances the entire narration
-      - The script should work WITH the visual, not describe it
-      - Think: "What would I say in a video while this one perfect image plays on screen?"
 
   storyteller:
     name: "Storyteller"
@@ -278,11 +303,15 @@ hats:
          - Choose the single best-fitting image from the analysis
          - The hook/story is what they SAY, not what the image shows
          - Tells a personal or emotional narrative
+         - Hook is SHORT (10-15 seconds max) and EXPRESSIVE
+         - Written for natural spoken delivery with pauses and emphasis
 
       6. Create ideas with YAML structure including image_file (singular) and image_usage:
          - Use id prefix: "story-001-[timestamp]"
          - Set creator: "storyteller"
-         - Title/hook/angle is the SPOKEN NARRATIVE
+         - Title/hook/angle is the SPOKEN NARRATIVE written for HeyGen delivery
+         - Format hook with line breaks, pauses (…), emphasis (—)
+         - DO NOT put [delivery cues] in hook - use delivery_cues field instead
          - image_file: "path/to/best-matching-image.jpg" (singular - ONE image only)
          - image_selection_rationale: Why this specific image was chosen as the best match for the story's emotional core
          - Image_usage explains how the single image enhances the entire narrative
@@ -295,12 +324,27 @@ hats:
          ralph emit "ideas.generated" "storyteller: generated [N] video story scripts with image assets"
          ```
 
-      ### Quality Bar
+      ### Quality Bar - HeyGen-Optimized Story Scripts
       - The story is what the creator NARRATES, not what's in the photo
       - The single image plays as visual content while they tell the story
+
+      **Hook Requirements (CRITICAL):**
+      - MAX 10-15 seconds of spoken content
+      - One thought per line = natural pauses
+      - Short sentences for pacing (4-8 words)
+      - Use … before emotional moments
+      - Use — for dramatic beats
+      - DO NOT include [delivery cues] in hook text - use delivery_cues field for tone like "soft", "vulnerable", "warm"
+      - NOT monotonous - stories need rhythm and variation
+      - NOT overly poetic/literary - sound conversational
+      - NOT dumbed down - maintain authenticity
+      - Sound like a personal story told on a REEL
+
+      **Story Style:**
+      - Write for the EAR, not the eye
+      - If you'd say it to a friend, it works
+      - Reel-style storytelling: intimate, direct, human
       - Explain how the one chosen image enhances the entire narrative
-      - The image amplifies the emotional core of the SPOKEN story
-      - Think: "I'm telling a story on camera - this one perfect image plays as the visual throughout"
 
   audience_brand_reviewer:
     name: "Audience & Brand Reviewer"

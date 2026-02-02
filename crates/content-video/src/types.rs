@@ -21,8 +21,9 @@ pub struct Idea {
     pub format: String,
     pub duration_seconds: u32,
     pub creator: String,
-    pub image_files: Option<Vec<String>>,
+    pub image_file: Option<String>,
     pub image_usage: Option<String>,
+    pub delivery_cues: Option<String>,
     pub reviews: Vec<Review>,
     pub avg_score: f64,
     pub status: String,
@@ -45,7 +46,7 @@ impl IdeasFile {
     pub fn ideas_with_images(&self) -> Vec<&Idea> {
         self.ideas
             .iter()
-            .filter(|idea| idea.image_files.is_some())
+            .filter(|idea| idea.image_file.is_some())
             .collect()
     }
 }
@@ -74,9 +75,9 @@ ideas:
     format: "monologue"
     duration_seconds: 75
     creator: "test"
-    image_files:
-      - "/path/to/image.jpg"
+    image_file: "/path/to/image.jpg"
     image_usage: "Test usage"
+    delivery_cues: "smile warmly"
     reviews: []
     avg_score: 8.0
     status: "passing"
@@ -91,7 +92,7 @@ ideas:
         assert_eq!(ideas_file.run_id, "1738256400");
         assert_eq!(ideas_file.ideas.len(), 1);
         assert_eq!(ideas_file.ideas[0].title, "Test Idea");
-        assert!(ideas_file.ideas[0].image_files.is_some());
+        assert!(ideas_file.ideas[0].image_file.is_some());
     }
 
     #[test]
@@ -112,8 +113,8 @@ ideas:
     format: "monologue"
     duration_seconds: 75
     creator: "test"
-    image_files:
-      - "/path/to/image.jpg"
+    image_file: "/path/to/image.jpg"
+    delivery_cues: "look confident"
     reviews: []
     avg_score: 8.0
     status: "passing"

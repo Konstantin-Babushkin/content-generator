@@ -47,7 +47,7 @@ fn test_config_example_is_valid() {
     assert!(result.is_ok(), "config.example.yml is invalid: {:?}", result);
 
     let config = result.unwrap();
-    assert_eq!(config.defaults.orientation, "vertical");
+    assert_eq!(config.defaults.orientation, "portrait");
     assert_eq!(config.defaults.fit, "contain");
 }
 

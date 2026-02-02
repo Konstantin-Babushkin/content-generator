@@ -13,6 +13,10 @@ pub struct VideoGenerationParams {
     pub video_title: String,
     pub video_orientation: Option<String>,
     pub fit: Option<String>,
+    /// Optional custom motion prompt for describing gestures, facial expressions, and movements.
+    /// This field is used to control the avatar's non-verbal behavior separately from the spoken text.
+    /// Examples: "smile warmly", "nod enthusiastically", "look thoughtful", "gesture with hands"
+    pub custom_motion_prompt: Option<String>,
 }
 
 /// Result of video generation
@@ -81,6 +85,7 @@ impl VideoGenerator {
                 &params.video_title,
                 params.video_orientation.as_deref(),
                 params.fit.as_deref(),
+                params.custom_motion_prompt.as_deref(),
             )
             .await?;
         info!("Video creation initiated: {}", video_id);

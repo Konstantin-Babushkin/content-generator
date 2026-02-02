@@ -171,6 +171,7 @@ impl HeygenApi {
         video_title: &str,
         video_orientation: Option<&str>,
         fit: Option<&str>,
+        custom_motion_prompt: Option<&str>,
     ) -> Result<String> {
         info!("Creating video in HeyGen: {}", video_title);
 
@@ -185,6 +186,7 @@ impl HeygenApi {
             script: script.to_string(),
             voice_id: voice_id.to_string(),
             fit: fit.unwrap_or(&self.config.default_fit).to_string(),
+            custom_motion_prompt: custom_motion_prompt.map(|s| s.to_string()),
         };
 
         let response = self

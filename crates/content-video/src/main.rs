@@ -102,10 +102,10 @@ fn cmd_list(archive: Option<String>) -> anyhow::Result<()> {
     println!();
 
     for idea in ideas_with_images {
-        let image_files = idea.image_files.as_ref().unwrap();
+        let image_file = idea.image_file.as_ref().unwrap();
         println!("ID: {}", idea.id);
         println!("  Title: {}", idea.title);
-        println!("  Image: {}", image_files[0]);
+        println!("  Image: {}", image_file);
         println!("  Status: {}", idea.status);
         println!();
     }
